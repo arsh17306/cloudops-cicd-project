@@ -5,12 +5,13 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Code has been checked out from GitHub'
+                checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
+                bat 'python -m pip install --upgrade pip'
                 bat 'python -m pip install -r requirements.txt'
             }
         }
@@ -20,6 +21,15 @@ pipeline {
                 bat 'python -m pytest'
             }
         }
+    }
 
+    post {
+        success {
+            echo 'Build Successful!'
+        }
+
+        failure {
+            echo 'Build Failed!'
+        }
     }
 }
